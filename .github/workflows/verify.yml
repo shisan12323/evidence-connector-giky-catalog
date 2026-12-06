@@ -1,0 +1,25 @@
+name: Verify Evidence source plugin
+on: [push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Prepare native CLI and Parquet verifier
+        run: |
+          npm ci --no-audit --no-fund
+          python3 -m venv "$RUNNER_TEMP/evidence-verify"
+          "$RUNNER_TEMP/evidence-verify/bin/python" -m pip install --disable-pip-version-check duckdb==1.5.2
+      - name: Load connector and verify data without networking
+        run: |
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" env "PATH=$PATH" EVIDENCE_TELEMETRY_DISABLED=true npm run sources
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" "$RUNNER_TEMP/evidence-verify/bin/python" verify.py

@@ -1,0 +1,58 @@
+{
+  "currency": "USD",
+  "models": [
+    {
+      "slug": "fixture-motion",
+      "name": "Synthetic motion",
+      "kind": "video",
+      "generationAvailable": true,
+      "prices": [
+        {
+          "revision": 2,
+          "amount": "0.021200",
+          "unit": "second",
+          "resolution": "720p",
+          "duration": 5,
+          "operation": "image-to-video",
+          "when": {
+            "generate_audio": false
+          }
+        },
+        {
+          "revision": 2,
+          "amount": "0.034600",
+          "unit": "second",
+          "resolution": "720p",
+          "duration": 5,
+          "operation": "image-to-video",
+          "when": {
+            "generate_audio": true
+          }
+        }
+      ]
+    },
+    {
+      "slug": "fixture-still",
+      "name": "Synthetic still",
+      "kind": "image",
+      "generationAvailable": false,
+      "prices": [
+        {
+          "revision": 1,
+          "amount": "0.013500",
+          "unit": "image",
+          "resolution": "1K",
+          "duration": 0,
+          "operation": "image-to-image",
+          "when": {
+            "quality": "draft"
+          },
+          "inputImageFee": {
+            "amount": "0.001800",
+            "free": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "evidence-connector-giky-catalog",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs"
+  ],
+  "evidence": {
+    "datasources": [
+      "giky-catalog"
+    ]
+  },
+  "dependencies": {
+    "@evidence-dev/db-commons": "1.1.1"
+  }
+}
