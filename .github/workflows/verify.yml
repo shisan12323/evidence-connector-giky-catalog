@@ -19,7 +19,15 @@ jobs:
           npm ci --no-audit --no-fund
           python3 -m venv "$RUNNER_TEMP/evidence-verify"
           "$RUNNER_TEMP/evidence-verify/bin/python" -m pip install --disable-pip-version-check duckdb==1.5.2
+          evidence_runner_dir="$(getent passwd "$(id -u)" | cut -d: -f6)"
+          evidence_extension_dir="$evidence_runner_dir/.duckdb/extensions/extensions.duckdb.org/v1.4.3/wasm_eh"
+          mkdir -p "$evidence_extension_dir"
+          curl --fail --silent --show-error --location \
+            'https://extensions.duckdb.org/v1.4.3/wasm_eh/parquet.duckdb_extension.wasm' \
+            --output "$evidence_extension_dir/parquet.duckdb_extension.wasm"
+          printf '%s  %s\n' '22765c8f7dc741cda2b571a66ac7bb355295d7d69a6c37e5315b265672984f55' \
+            "$evidence_extension_dir/parquet.duckdb_extension.wasm" | sha256sum --check
       - name: Load connector and verify data without networking
         run: |
-          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" env "PATH=$PATH" EVIDENCE_TELEMETRY_DISABLED=true npm run sources
+          sudo unshare --net runuser -u "$USER" -- env "PATH=$PATH" EVIDENCE_TELEMETRY_DISABLED=true npm run sources
           sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" "$RUNNER_TEMP/evidence-verify/bin/python" verify.py
